@@ -48,11 +48,13 @@ void matrix_init(void)
 {
     memset(mlatest, 0, MATRIX_ROWS * sizeof(matrix_row_t));
  
+    dprintf("Conundrum: Initializing EC Touch sensors...\n");
     ec_touch_init(touch_signals);
 
     matrix_init_quantum();
 
     ec_touch_start();
+    dprintf("Conundrum: EC Touch started\n");
 }
 
 uint8_t matrix_scan(void)
